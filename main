@@ -8,6 +8,14 @@ root.title("First use of tkinter")
 root.geometry('500x400')
 
 # put widgets here
+prompt = Label(root, text= "First number:")
+prompt.grid(row=0,column=1)
+
+inp = Entry(root)
+inp.grid(row=1, column=1)
+
+submit = Button(root, text= "submit")
+submit.grid(row=1, column=2)
 
 # This command executes:
 root.mainloop()
