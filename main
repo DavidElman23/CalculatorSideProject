@@ -1,0 +1,13 @@
+from tkinter import *
+
+# root is the main frame.
+root = Tk()
+
+# give the root a title and size in 'pixels x pixels'
+root.title("First use of tkinter")
+root.geometry('500x400')
+
+# put widgets here
+
+# This command executes:
+root.mainloop()
