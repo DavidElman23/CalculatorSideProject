@@ -8,14 +8,90 @@ root.title("First use of tkinter")
 root.geometry('500x400')
 
 # put widgets here
-prompt = Label(root, text= "First number:")
-prompt.grid(row=0,column=1)
+nums = Frame(root, height=150, width=200)
+nums.grid(row=1, column=1)
 
-inp = Entry(root)
-inp.grid(row=1, column=1)
+curr = Label(root, text= "Current number: 0")
 
-submit = Button(root, text= "submit")
-submit.grid(row=1, column=2)
+# functionality
+global num1
+global num2
+global order
+global op
+num1 = 0
+num2 = 0
+order = 1   # flip to 2 once an operand is selected
+op = 0 # 0 means nothing, 1 means add, 2 means subtract, 3 means multiply, 4 means divide. More to come.
+
+class OperationError(Exception):
+    pass
+
+
+
+
+def numIn(num):
+    global num1, num2, order
+    if (order == 1):
+        num1 *= 10
+        num1 += num
+        curr.configure(text="Current number: " + str(num1))
+    else:
+        num2 *= 10
+        num2 += num
+        curr.configure(text="Current number: " + str(num2))
+
+def addFun():
+    global op
+    if (order == 1):
+        order = 2
+        curr.configure(text="Current number: 0")
+        op = 1
+    else:
+        raise OperationError("This calculator only stores 2 numbers at a time, perform the operation before doing another.")
+    
+def operate():
+    if (order == 2):
+        order = 1
+        if (op == 1):
+            num1 += num2
+        elif (op == 2):
+            num1 -= num2
+        elif (op == 3):
+            num1 *= num2
+        elif (op == 4):
+            num1 /= num2
+        elif (op == 0):
+            raise OperationError("Tried doing equals before an operation is selected.")
+        curr.configure(text="Current number: " + str(num1))
+
+
+
+
+one = Button(nums, text= " 1 ", command=lambda: numIn(1), bg="#BEFFAD", fg="#1A2E9C")
+one.grid(row=1, column=1)
+two = Button(nums, text= " 2 ", command=lambda: numIn(2), bg="#BEFFAD", fg="#1A2E9C")
+two.grid(row=1, column=2)
+three = Button(nums, text= " 3 ", command=lambda: numIn(3), bg="#BEFFAD", fg="#1A2E9C")
+three.grid(row=1, column=3)
+four = Button(nums, text= " 4 ", command=lambda: numIn(4), bg="#BEFFAD", fg="#1A2E9C")
+four.grid(row=2, column=1)
+five = Button(nums, text= " 5 ", command=lambda: numIn(5), bg="#BEFFAD", fg="#1A2E9C")
+five.grid(row=2, column=2)
+six = Button(nums, text= " 6 ", command=lambda: numIn(6), bg="#BEFFAD", fg="#1A2E9C")
+six.grid(row=2, column=3)
+seven = Button(nums, text= " 7 ", command=lambda: numIn(7), bg="#BEFFAD", fg="#1A2E9C")
+seven.grid(row=3, column=1)
+eight = Button(nums, text= " 8 ", command=lambda: numIn(8), bg="#BEFFAD", fg="#1A2E9C")
+eight.grid(row=3, column=2)
+nine = Button(nums, text= " 9 ", command=lambda: numIn(9), bg="#BEFFAD", fg="#1A2E9C")
+nine.grid(row=3, column=3)
+zero = Button(nums, text= " 0 ", command=lambda: numIn(0), bg="#BEFFAD", fg="#1A2E9C")
+zero.grid(row=4, column=1)
+
+curr.grid(row = 6, column = 1)
+
+addition = Button(root, text= " + ", command= lambda: addFun)
+addition.grid(row=1, column=4)
 
 # This command executes:
 root.mainloop()
